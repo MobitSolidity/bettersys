@@ -1,0 +1,5 @@
+# Logs produced at runtime
+*.log
+# OS / editor
+Thumbs.db
+.DS_Store
