@@ -1,100 +1,119 @@
-# SystemTuneUp
+# bettersys — Python edition (v4.0)
 
-A safe, transparent **Windows** performance diagnostic & optimizer with a modern
-**graphical interface (GUI)**. It finds the *real, well-documented* causes of
-"my PC is slow for no reason" and applies only **safe, reversible** fixes —
-no snake-oil registry hacks, no fake "max speed" button.
+A **safe, transparent, fully offline** PC health checker & optimizer that
+**ordinary people can use with one click** — no technical knowledge required.
 
-> **Honest note:** No software makes a computer reach "its highest speed." Real speedups
-> come from removing genuine bottlenecks (low disk space, boot bloat, a failing/slow drive,
-> too little RAM). This tool finds those and fixes the ones software *can* safely fix —
-> and clearly tells you when the real fix is a hardware upgrade.
+- **Developer:** mobitmaster
+- **GitHub:** https://github.com/MobitSolidity
 
----
-
-## 🖥️ Graphical Mode (recommended)
-
-The GUI is a native Windows **WPF** app — no installs, no dependencies (uses the
-.NET Framework built into Windows 10/11).
-
-**How to launch:**
-1. Download the `SystemTuneUp` folder.
-2. Double-click **`Launch-GUI.bat`** (or right-click `SystemTuneUp-GUI.ps1` → *Run with PowerShell*).
-3. Approve the **UAC / Administrator** prompt (required for SMART, drive optimize, etc.).
-4. Click **“Run Diagnostic Scan.”**
-5. Review the dashboard, tick the safe fixes you want, click **“Apply Selected Fixes.”**
-
-### What the window shows
-- **Summary cards:** Critical issues · Warnings · Healthy checks · overall **Health Score**
-- **Diagnostic Results** table: status, category, and a plain-English finding for each check
-- **Safe Optimizations** panel: checkboxes to pick exactly which fixes to apply
-- **Live progress bar + status text** while scanning/fixing
-- **Open Log** button to view the full timestamped log
+> **Honest note:** No program makes a computer reach "maximum speed." Real
+> speedups come from removing genuine bottlenecks (low disk space, boot bloat,
+> a slow/failing drive, too little RAM, overheating). bettersys finds those and
+> applies only the **safe** fixes software can actually do — and tells you
+> plainly when the real fix is a hardware upgrade.
 
 ---
 
-## What it checks (and why)
+## ✅ The easiest way to run it (pick ONE)
 
-| # | Check | Why it matters |
-|---|-------|----------------|
-| 1 | **System overview** | Uptime (long uptimes leak memory), RAM size |
-| 2 | **Disk health (SMART)** | A failing drive is the #1 cause of mysterious slowness/freezes |
-| 3 | **Disk space** | Below ~10–15% free badly degrades performance |
-| 4 | **Disk speed benchmark** | Detects slow/dying drives; flags HDD→SSD upgrade opportunity |
-| 5 | **Memory pressure** | High RAM use → disk paging → slowdowns |
-| 6 | **Startup programs** | Boot bloat slows startup and steals resources |
-| 7 | **Power plan** | "Power saver" throttles your CPU |
-| 8 | **Windows Update status** | Pending reboots cause instability/slowness |
+You do **not** need to understand any code. Choose whichever suits you:
 
-## Safe fixes (each is a checkbox you choose; all logged & reversible)
+### Option A — Run it right now (no build)
+- **Windows:** double-click **`Run-bettersys.bat`**
+- **Linux / macOS:** run **`./run-bettersys.sh`**
 
-- 🧹 **Clean temp files & Recycle Bin** (temp, Windows Update cache, INetCache)
-- 🌐 **Flush DNS cache** (helps "slow internet" feel)
-- ⚡ **Disable Power Saver** → set Balanced
-- 💽 **Optimize drives** — TRIM for SSDs, defrag for HDDs (Windows picks correctly per drive)
-- 🧰 **DISM component cleanup**
-- 🩹 **Repair system files** — `SFC /scannow`
+The launcher checks that Python is present and quietly installs one tiny
+helper (`psutil`) the first time. After that it works **offline**.
+> If Python isn't installed, get it from https://www.python.org/downloads/
+> and tick **"Add python.exe to PATH"** during setup.
 
-Everything is logged to `C:\ProgramData\SystemTuneUp\SystemTuneUp_<timestamp>.log`.
+### Option B — Make a single portable `bettersys.exe` (Windows)
+1. Double-click **`Build-EXE.bat`**.
+2. Wait ~1 minute. It produces **`dist\bettersys.exe`**.
+3. Double-click **`bettersys.exe`** — it runs **offline**, needs **no Python**,
+   and auto-asks for Administrator (so it can do the full set of checks/fixes).
+
+You can copy that single `.exe` to a USB stick and run it on any Windows 10/11 PC.
 
 ---
 
-## Files
+## 🖱️ How to use (3 steps)
+
+1. Click **“▶ Run Diagnostic Scan.”**
+2. Read your **Health Score** and the plain-English findings (color-coded:
+   🔴 Critical, 🟠 Warning, 🔵 Info, 🟢 OK).
+3. Open the **Safe Fixes** tab, tick the ones you want, click
+   **“✔ Apply Selected Fixes.”** (Optionally **“💾 Save Report”** to export
+   a shareable HTML + JSON report.)
+
+Every change is **your choice** — nothing runs until you approve it, and
+everything is logged.
+
+---
+
+## 🔍 What it checks (offline)
+
+System overview & uptime · CPU load (3-sample average) · Memory & swap pressure ·
+Disk space · Disk read/write speed benchmark · Top CPU/RAM processes ·
+Startup programs (Run keys + Startup folders) · Network adapters ·
+Battery · Temperature sensors · Windows power plan ·
+Pending reboot/updates · Antivirus/Defender status.
+
+Checks that only make sense on Windows (power plan, Defender, etc.) are shown as
+informational on Linux/macOS, so the app never crashes on the "wrong" OS.
+
+## 🛠️ Safe fixes (you tick the ones you want)
+
+| Fix | What it does |
+|-----|--------------|
+| 🧹 Clean temporary files | Empties temp folders + Recycle Bin (Windows rebuilds what it needs) |
+| 🔄 Flush DNS cache | Clears cached DNS lookups (rebuilds itself) — *Windows* |
+| ⚡ Disable Power Saver | Switches the power plan to **Balanced** so the CPU isn't throttled — *Windows* |
+| 🖼️ Rebuild icon/thumbnail cache | Deletes the thumbnail cache; Explorer rebuilds it — *Windows* |
+| 💽 Optimize drives | Runs Windows drive optimization: **TRIM** for SSDs, defrag for HDDs — *Windows (admin)* |
+
+> All fixes are reversible or self-rebuilding. The app warns you about any fix
+> that needs Administrator before it runs.
+
+---
+
+## 📂 Files in this folder
 
 | File | Purpose |
 |------|---------|
-| `SystemTuneUp-GUI.ps1` | **Graphical app** (WPF). The main program. |
-| `Launch-GUI.bat` | Double-click launcher for the GUI (auto-elevates). |
-| `SystemTuneUp.ps1` | Original command-line version (still included for power users / automation). |
-| `Run-AsAdmin.bat` | Launcher for the command-line version. |
-| `README.md` | This file. |
+| `bettersys_gui.py` | The graphical app (Tkinter). **The main program.** |
+| `engine.py` | The diagnostic + fix engine (also runs as a CLI for power users). |
+| `Run-bettersys.bat` | **Windows:** double-click to run directly. |
+| `run-bettersys.sh` | **Linux/macOS:** run directly (`--cli` for a text-mode scan). |
+| `Build-EXE.bat` | **Windows:** double-click to build the portable `bettersys.exe`. |
+| `bettersys.spec` | PyInstaller build recipe (used by `Build-EXE.bat`). |
+| `version_info.txt` | Version metadata embedded into the `.exe`. |
+| `bettersys.ico` | App icon embedded into the `.exe`. |
+| `requirements.txt` | The single dependency: `psutil`. |
 
-### Command-line version (optional)
-```powershell
-.\SystemTuneUp.ps1            # scan only, no changes
-.\SystemTuneUp.ps1 -Mode Fix  # scan, then ask before each fix
-.\SystemTuneUp.ps1 -Mode Auto # scan and auto-apply safe fixes
+### Power-user CLI
+```bash
+python engine.py            # full scan, prints findings
+python engine.py --fast     # skip the disk benchmark (~faster)
+python engine.py --report   # scan + write HTML & JSON reports to the log folder
 ```
 
-## Requirements
-- Windows 10 or Windows 11
-- **Run as Administrator** (the GUI requests this automatically)
-- .NET Framework + PowerShell 5.1 (both built into Windows). PowerShell 7 also works.
-
-## Safety & transparency
-- **Reversible only.** No registry "tweaks," no service disabling, no deleting user files.
-- **You choose every fix** via checkboxes before anything runs.
-- **Startup apps are listed, not auto-disabled** — use Task Manager > Startup to disable.
-- **Everything is logged** with timestamps.
-- If a drive is **UNHEALTHY** or RAM is too low, the tool says so plainly: that's hardware —
-  back up your data and upgrade. No software can fix failing hardware.
-
-## What it deliberately does NOT do
-- ❌ No registry "optimization" (high risk, little/no real benefit)
-- ❌ No disabling Windows services (can break features)
-- ❌ No "RAM booster" tricks (counterproductive — Windows manages RAM well)
-- ❌ No promises of "maximum speed"
+Logs and reports are saved to:
+- **Windows:** `C:\ProgramData\bettersys\`
+- **Linux/macOS:** `~/.bettersys/`
 
 ---
 
-*Last updated: 2026-06-02*
+## ✅ Requirements
+- **To run directly:** Python 3.9+ (Tkinter is bundled with the official
+  Windows/macOS installers). One auto-installed dependency: `psutil`.
+- **To build the `.exe`:** internet **only the first time** (to fetch PyInstaller
+  + psutil). The finished `bettersys.exe` then runs **completely offline**.
+
+## 🔒 Safety & transparency
+- You choose every fix via checkboxes; nothing destructive runs without consent.
+- Startup apps are **listed, not auto-disabled**.
+- Everything is logged with timestamps; reports export as HTML + JSON.
+- No registry "optimization", no fake "RAM boosters", no "maximum speed" promises.
+
+*bettersys v4.0 (Python edition) — by mobitmaster — https://github.com/MobitSolidity*
